@@ -4,9 +4,10 @@ Variante de Acodsevec que clasifica enfermedades caninas con pesos TF-IDF en lug
 
 | Dato | Detalle |
 |---|---|
-| Trabajo de grado | Análisis comparativo de dos sistemas expertos enfocados en el diagnóstico clínico veterinario de enfermedades que se pueden observar en los caninos (ACSEDVEC) |
-| Autores | Carlos Andrés Cabrera Matabajoy, Christian David Noreña Valencia, Joshua David Triana Madrid |
-| Director | Carlos Andrés Delgado Saavedra |
+| Trabajo de grado | Análisis comparativo de dos sistemas expertos para el apoyo diagnóstico veterinario en los caninos (ACODSEVEC) |
+| Autores | Carlos Andrés Cabrera Matabajoy, Christian David Noreña Valencia |
+| Director | Joshua David Triana Madrid |
+| Codirector | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
 | Año | 2016 |
 | Repositorios del trabajo | [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec): clasificador en Java con conteo de síntomas<br>[C02-TFIDFAcodsevec](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevec): variante con pesos TF-IDF<br>[C02-TFIDFAcodsevecGUI](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevecGUI): variante TF-IDF con pantalla de diagnóstico<br>[C02-RLMacodsevec](https://github.com/cardel-trabajos-de-grado/C02-RLMacodsevec): prototipo en Python con regresión lineal múltiple |
@@ -14,7 +15,7 @@ Variante de Acodsevec que clasifica enfermedades caninas con pesos TF-IDF en lug
 
 ## De qué trata
 
-El trabajo compara dos sistemas expertos para el diagnóstico clínico veterinario en perros. La descripción general, con las enfermedades y los datos, está en [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec).
+El trabajo compara una red neuronal y un clasificador de documentos para apoyar el diagnóstico veterinario en perros. La descripción general, con las enfermedades, los datos y los resultados, está en [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec).
 
 Esta es la segunda de las tres aplicaciones en Java. Conserva la ventana y las 463 historias clínicas de la primera, y cambia la forma de ponderar los síntomas.
 
@@ -53,10 +54,21 @@ Se abre la carpeta en NetBeans, con Java 8 o superior, y se ejecuta `vista.Datas
 ant run
 ```
 
+## Resultados
+
+El documento del trabajo (capítulo 6) compara esta variante con la de conteos, ambas entrenadas con el 80 % de las historias:
+
+| Variante | Aciertos en promedio | Tiempo |
+|---|---|---|
+| Conteos con normalización | 64,1 % | 52 ms |
+| TF-IDF con normalización | 76,64 % | 128 ms |
+
+Por esa diferencia en aciertos, los autores la consideran la más apropiada de las técnicas que probaron, incluida la red neuronal.
+
 ## Limitaciones
 
 - Las historias clínicas están escritas en el código.
-- El repositorio no guarda cifras de precisión, por lo que no permite comparar esta variante con la de conteos sin ejecutarlas.
+- El repositorio no guarda los reportes de las pruebas.
 - No hay pruebas automáticas.
 
 ## Licencia
